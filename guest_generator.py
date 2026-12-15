@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-AXE BR RANK GLORY — Non-Active & Fast Guest Account Generator
-Integrated from Guest Generator reference for AXE Web System.
-Default: 4 accounts, AXE prefix, Non-Active mode.
+APURBO BR RANK GLORY — Non-Active & Fast Guest Account Generator
+Integrated from Guest Generator reference for APURBO Web System.
+Default: 4 accounts, APURBO prefix, Non-Active mode.
 """
 
 import hmac
@@ -68,9 +68,9 @@ class Config:
         "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "en"
     }
 
-    BRAND = "AXE"
-    PASSWORD_PREFIX = "AXE_"
-    NICK_PREFIX = "AXE_"
+    BRAND = "APURBO"
+    PASSWORD_PREFIX = "APURBO_"
+    NICK_PREFIX = "APURBO_"
 
 
 # Regional IP pools for authentic MajorLogin registration
@@ -264,8 +264,8 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
             pass
 
 
-def generate_random_name(prefix: str = "AXE") -> str:
-    clean_pfx = (prefix or "AXE").strip().rstrip("_")
+def generate_random_name(prefix: str = "APURBO") -> str:
+    clean_pfx = (prefix or "APURBO").strip().rstrip("_")
     chars = string.ascii_uppercase + string.digits
     suffix = "".join(random.choices(chars, k=5))
     return f"{clean_pfx}_{suffix}"
@@ -529,12 +529,12 @@ class GarenaClient:
             time.sleep(0.3 * (att + 1))
         return None
 
-    def major_register(self, release_v: str, access_token: str, open_id: str, name: str, game_version: str, login_url: str, lang: str = "en", prefix: str = "AXE") -> Optional[str]:
+    def major_register(self, release_v: str, access_token: str, open_id: str, name: str, game_version: str, login_url: str, lang: str = "en", prefix: str = "APURBO") -> Optional[str]:
         base = login_url.rstrip("/")
         url = f"{base}/MajorRegister"
         host_hdr = base.replace("https://", "").replace("http://", "").split("/")[0] or "loginbp.ppmainecoonghj.com"
         field14 = bytes(ord(c) ^ KEYSTREAM[i % 32] for i, c in enumerate(open_id))
-        tag = (prefix or "AXE").strip().rstrip("_")
+        tag = (prefix or "APURBO").strip().rstrip("_")
         candidates = [name, f"{tag}{''.join(random.choices(string.ascii_uppercase + string.digits, k=5))}", f"FF_{''.join(random.choices(string.ascii_uppercase + string.digits, k=5))}"]
         for cand in candidates:
             fields = {
@@ -741,7 +741,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "AXE",
+        prefix: str = "APURBO",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -992,12 +992,12 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "AXE",
+        prefix: str = "APURBO",
         active_mode: bool = True,
         callback=None,
     ) -> List[Dict[str, Any]]:
         """
-        Generate multiple accounts concurrently (Default: 4 accounts, AXE prefix, Active mode).
+        Generate multiple accounts concurrently (Default: 4 accounts, APURBO prefix, Active mode).
         """
         results: List[Dict[str, Any]] = []
         cb_lock = threading.Lock()
@@ -1008,7 +1008,7 @@ class AccountGenerator:
                     callback(msg)
 
         mode_label = "Active" if active_mode else "Non-Active"
-        _emit(f"Initializing AXE {mode_label} Guest Generation ({count} accounts, Region: {region})...")
+        _emit(f"Initializing APURBO {mode_label} Guest Generation ({count} accounts, Region: {region})...")
 
         def _worker(idx: int) -> Optional[Dict[str, Any]]:
             _emit(f"[Account {idx}/{count}] Generating guest credentials ({prefix}_)...")
@@ -1034,17 +1034,17 @@ class AccountGenerator:
                 except Exception:
                     pass
 
-        _emit(f"Generated {len(results)}/{count} AXE accounts successfully.")
+        _emit(f"Generated {len(results)}/{count} APURBO accounts successfully.")
         return results
 
 
 if __name__ == "__main__":
     print("=" * 60)
-    print("  AXE BR RANK GLORY — GUEST ACCOUNT GENERATOR")
+    print("  APURBO BR RANK GLORY — GUEST ACCOUNT GENERATOR")
     print("=" * 60)
     def _print_cb(msg):
         print(f"[*] {msg}")
-    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="AXE", callback=_print_cb)
+    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="APURBO", callback=_print_cb)
     print(f"\nCompleted! Generated {len(res)} accounts.")
     for r in res:
         print(f"UID: {r['uid']} | Password: {r['password']} | Name: {r['name']}")
